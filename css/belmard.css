@@ -1,0 +1,347 @@
+/* =========================================================
+   BELMARD — Brand overrides for Vistal template
+   Couleurs : or laiton + bleu nuit haussmannien
+   Typographie : Inter (déjà chargé) + accent serif optionnel
+   ========================================================= */
+
+:root,
+:where(html) {
+  /* Replace Vistal yellow with brass gold */
+  --base--yellow: #c9a96e !important;
+  --bg-color--bg-accent: #c9a96e !important;
+  --text-color--text-accent: #c9a96e !important;
+
+  /* Slightly warmer black */
+  --base--black: #14181f !important;
+  --bg-color--bg-secondary: #14181f !important;
+
+  /* Subtle warm neutrals */
+  --grey--grey-100: #f5f1ea !important;
+  --bg-color--bg-subtle: #f5f1ea !important;
+}
+
+/* Section about (was bright yellow) — soften to a warm cream */
+.section_about {
+  background-color: #d9bf8a !important; /* lighter brass for the cards section */
+}
+
+/* CTA section uses the rich brass */
+.section_cta {
+  background-color: #c9a96e !important;
+}
+
+/* H1 in hero — slight tracking adjustment for French */
+.section_hero-full h1 {
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+/* Hero background — real Belmard project photo.
+   ONLY a very light vignette in CSS — the scroll-driven overlay
+   handles the progressive darkening (0 → 70% as user scrolls).
+   Without this, the static gradient hides the scroll effect. */
+.hero_bg {
+  background-image:
+    radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.35) 100%),
+    url("https://www.belmard-batiment.fr/public/img/big/MaisonChampignysurMarnejpg_69ba696bc1e075.22303156.jpg") !important;
+  background-size: auto, cover !important;
+  background-position: 0 0, 50% 60% !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+/* No house overlay for Belmard — cleaner hero, the architecture
+   speaks for itself through the background image. */
+.hero_img-overlay {
+  display: none !important;
+}
+
+/* Tag pill — slight refinement */
+.tag {
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+/* Phone number bubble in CTA */
+.belmard_phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid #14181f;
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+  color: #14181f;
+  margin-top: 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.belmard_phone:hover {
+  background-color: #14181f;
+  color: #c9a96e;
+}
+
+/* Trust badges row */
+.belmard_trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.belmard_trust strong {
+  color: #c9a96e;
+  font-weight: 600;
+  font-size: 1.5rem;
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+/* Section headings — slight refinement */
+h1, h2, h3, h4 {
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* =========================================================
+   NAVBAR — white text by default (over dark hero image)
+   ========================================================= */
+.navbar,
+.navbar .nav_links,
+.navbar .nav_links div,
+.navbar .nav_dropdown-toggle,
+.navbar .nav_dropdown-toggle div {
+  color: #ffffff !important;
+}
+
+/* Mobile menu — when hamburger opens the panel, override white-on-white */
+@media screen and (max-width: 991px) {
+  .navbar_list {
+    background-color: #ffffff !important;
+    border: 1px solid #ebe9e5 !important;
+    border-radius: 0.75rem !important;
+  }
+  .navbar_list,
+  .navbar_list .nav_links,
+  .navbar_list .nav_links div,
+  .navbar_list .nav_dropdown-toggle,
+  .navbar_list .nav_dropdown-toggle div,
+  .navbar_list .nav_dropdown-link {
+    color: #14181f !important;
+  }
+  .navbar_list .nav_links {
+    width: 100%;
+    padding: 0.75rem 0 !important;
+    border-bottom: 1px solid rgba(20, 24, 31, 0.06);
+  }
+  .navbar_list .nav_links:last-child {
+    border-bottom: 0;
+  }
+  .navbar_list .nav_dropdown-link {
+    padding-left: 0.5rem !important;
+    color: rgba(20, 24, 31, 0.7) !important;
+  }
+  .navbar_list .nav_dropdown-link:hover {
+    color: #c9a96e !important;
+  }
+}
+
+/* =========================================================
+   SERVICE CARDS — Card rises from BELOW the row line.
+   - Anchored to the bottom of the service_card (bottom-aligned).
+   - Hidden initially: translated fully under the line (translateY 100%)
+     and behind everything (z-index 0).
+   - On hover: rises into place. z-index stays LOW during the rise,
+     then bumps up when the card has arrived at its final position
+     (handled with `transition-delay` on z-index).
+   - On hover-out: z-index drops immediately, the card slides back down.
+   Active on desktop only; mobile keeps the clean text-only layout.
+   ========================================================= */
+@media screen and (min-width: 600px) {
+  .service_card {
+    grid-template-columns: 2fr 1.75fr 1.5fr !important;
+    overflow: visible !important;
+    cursor: pointer;
+    position: relative;
+  }
+  .service_img-wrap {
+    display: flex !important;
+    /* Anchor the card to the BOTTOM-RIGHT of the service_card line */
+    inset: auto 0 0 auto !important;
+    top: auto !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    height: auto !important;
+
+    opacity: 0;
+    transform: rotate(-7deg) translateY(105%) !important;
+
+    /* z-index: low during animation; raised AFTER the rise completes */
+    z-index: 0 !important;
+    transition: opacity 0.5s ease,
+                transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.4s ease,
+                z-index 0s linear 0s !important;
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35),
+                0 4px 12px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    background-color: #f5f1ea !important;
+  }
+  .service_img {
+    display: block !important;
+    height: 100% !important;
+    padding-top: 0 !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+  }
+  /* HOVER reveal — card rises, then jumps to top when settled */
+  .service_card:hover .service_img-wrap {
+    opacity: 1;
+    transform: rotate(-7deg) translateY(0) !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45),
+                0 8px 16px rgba(0, 0, 0, 0.3);
+    z-index: 5 !important;
+    /* z-index waits for the transform to complete (0.6s) before bumping up */
+    transition: opacity 0.5s ease,
+                transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.4s ease,
+                z-index 0s linear 0.6s !important;
+  }
+}
+
+/* =========================================================
+   PROJECT TABS — Selected tab gets white text on the brass background
+   so the title stays legible (gold-on-gold is impossible to read).
+   ========================================================= */
+.tabs_content.w--current,
+.tabs_content.w--current *,
+.tabs_content.w--current .text-2xl,
+.tabs_content.w--current .text-2xs,
+.tabs_content.w--current .text-xs,
+.tabs_content.w--current .tab_content,
+.tabs_content.w--current .tab_text-top,
+.tabs_content.w--current .tab_flex {
+  color: #ffffff !important;
+}
+
+/* Also keep non-selected tabs comfortably bright (gold accent stayed dim) */
+.tabs_content {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* =========================================================
+   ABOUT-TWO — Sticky text on the left, scrollable images right
+   ========================================================= */
+
+/* Both grid items must stretch to fill their column.
+   Without this, the parent grid's `place-items: start` collapses
+   .belmard_about-images to 0 width because its images are lazy-loaded
+   and have no intrinsic content size at layout time. */
+.belmard_about-text,
+.belmard_about-images {
+  width: 100%;
+  justify-self: stretch;
+}
+
+@media screen and (min-width: 768px) {
+  .belmard_about-grid {
+    grid-template-columns: 1fr 1.2fr !important;
+    grid-column-gap: 4rem !important;
+    align-items: start !important;
+    justify-items: stretch !important;
+  }
+
+  .belmard_about-text {
+    position: sticky;
+    top: 8rem;                /* below the fixed navbar */
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .belmard_about-images {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Each image taller so the user has reason to scroll while text stays */
+  .belmard_about-images .expertise_visual {
+    padding-top: 75% !important;
+  }
+}
+
+/* Mobile — stack normally, no sticky */
+@media screen and (max-width: 767px) {
+  .belmard_about-images {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .belmard_about-images .expertise_visual {
+    padding-top: 65% !important;   /* taller-feeling images on phone */
+  }
+}
+
+/* =========================================================
+   FOOTER BOTTOM — Replace Vistal's giant aspect-ratio block with
+   a clean horizontal layout: oversized logo on the left, trust
+   badges on the right. No more 28.6% padding hole.
+   ========================================================= */
+/* Disable Vistal's sticky bottom (broken when footer > viewport) */
+.footer {
+  position: static !important;
+  bottom: auto !important;
+}
+
+.footer_bottom {
+  padding-top: 0 !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  gap: 2rem !important;
+  position: relative !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 2.5rem !important;
+}
+
+.footer_bottom > img {
+  position: static !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 55% !important;
+  max-height: 6rem !important;
+  object-fit: contain;
+}
+
+.belmard_footer-meta {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.875rem;
+  text-align: right;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media screen and (max-width: 767px) {
+  .footer_bottom {
+    flex-flow: column !important;
+    align-items: flex-start !important;
+    gap: 1.5rem !important;
+  }
+  .footer_bottom > img {
+    max-width: 100% !important;
+    max-height: 4rem !important;
+  }
+  .belmard_footer-meta {
+    text-align: left;
+  }
+}

@@ -1,0 +1,435 @@
+/* =========================================================
+   GLOBAL — Smooth scroll across the whole site
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   HERO content layout — H1 on the left, description + CTA
+   on the right, with space-between for proper distribution.
+   ========================================================= */
+@media screen and (min-width: 768px) {
+  .hero_content-wrap {
+    display: flex !important;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+  }
+  .hero_content-wrap > h1 {
+    flex: 1 1 0;
+    max-width: 50%;
+    margin: 0;
+  }
+  .hero_content-right {
+    flex: 0 1 26.5rem;
+    max-width: 26.5rem;
+  }
+}
+
+/* =========================================================
+   HOVER EFFECTS — Recréation des interactions Webflow
+   Wrapped in @media (hover: hover) so they ONLY apply on devices
+   with a real pointer (desktop) — never on mobile/touch.
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) {
+
+/* -------- BUTTON HOVER -------- */
+.button {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+.button:hover {
+  background-color: #2a2a2a;
+}
+.button:where(.w-variant-de7985ea-5ca3-e2ed-e126-881a4fd412ec):hover {
+  background-color: #ebe9e5;
+  color: #131313;
+}
+.button:where(.w-variant-ded5bb62-3369-f5a8-9275-858f0e614de2):hover {
+  background-color: #2a2a2a;
+}
+
+/* Icon button (the dark circle inside buttons) */
+.icon_button {
+  transition: background-color 0.3s ease;
+  overflow: hidden;
+}
+
+/* Icon arrows: two SVGs stacked vertically inside the wrapper.
+   The wrapper has overflow:hidden so only the top svg is visible.
+   On hover, both slide UPWARD: the first goes out of view, the second
+   takes its place — the classic Webflow "marching arrow" effect. */
+.icon_wrapper {
+  width: 1rem;
+  height: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.icon_wrapper svg {
+  width: 100%;
+  height: 100%;
+  flex: 0 0 auto;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.button:hover .icon_wrapper svg {
+  transform: translateY(-100%);
+}
+
+/* -------- ABOUT CARDS HOVER (3 stacked cards) -------- */
+.card_left,
+.card_center,
+.card_right {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card_left:hover {
+  transform: rotate(-9.03deg) scale(1.04);
+  z-index: 10;
+}
+.card_center:hover {
+  transform: scale(1.04);
+  z-index: 10;
+}
+.card_right:hover {
+  transform: rotate(9.033deg) scale(1.04);
+  z-index: 10;
+}
+
+.about_card {
+  transition: box-shadow 0.4s ease;
+}
+.about_card:hover {
+  box-shadow: 0 14px 32px #0000002a, 0 58px 58px #0000001f, 0 130px 78px #00000015,
+              0 232px 93px #00000008, 0 362px 101px #0000;
+}
+
+/* Card image zoom on hover */
+.card-img img,
+.card-img .img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.about_card:hover .card-img img,
+.about_card:hover .card-img .img {
+  transform: scale(1.06);
+}
+
+/* -------- TABS HOVER (Project tabs) -------- */
+.tabs_content {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background-color 0.3s ease;
+}
+.tabs_content:hover {
+  transform: scale(0.98);
+}
+.tabs_content.w--current {
+  background-color: var(--text-color--text-accent, #efd556);
+  color: #131313;
+}
+
+/* -------- PROJECT IMAGE PARALLAX HOVER -------- */
+.project_img {
+  overflow: hidden;
+}
+.img-parallax {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.project_tab:hover .img-parallax {
+  transform: scale(1.04) translateY(-3%);
+}
+
+/* -------- SERVICE CARDS HOVER -------- */
+.service_card {
+  transition: background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  border-bottom: 1px dashed #ffffff20;
+}
+.service_card:hover {
+  background-color: #1a1a1a;
+}
+
+/* The rotated image preview that appears on hover (3rd column) */
+.service_img-wrap {
+  display: flex !important;
+  opacity: 0;
+  transform: rotate(-7.465deg) translateY(2rem);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+.service_card:hover .service_img-wrap {
+  opacity: 1;
+  transform: rotate(-7.465deg) translateY(0);
+}
+.service_img {
+  display: block !important;
+}
+
+/* Learn more underline animation */
+.learn_button {
+  position: relative;
+  overflow: hidden;
+}
+.line_underline {
+  background-color: currentColor;
+  height: 1px;
+  position: absolute;
+  inset: auto 0 1px;
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.learn_button:hover .line_underline,
+.service_card:hover .line_underline,
+.blog_card:hover .line_underline,
+a:hover .line_underline {
+  transform: translateX(0);
+}
+
+/* -------- BLOG CARDS HOVER -------- */
+.blog_card {
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+.blog_card:hover {
+  background-color: #ffffff;
+}
+.blog_img {
+  overflow: hidden;
+}
+.blog_img img,
+.blog_img .img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.blog_card:hover .blog_img img,
+.blog_card:hover .blog_img .img {
+  transform: scale(1.06);
+}
+
+/* -------- SLIDER ARROW HOVER -------- */
+.arrow {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background-color 0.3s ease;
+}
+.arrow:hover {
+  transform: scale(0.97) translate(-60%);
+  background-color: #efd556;
+  color: #131313;
+}
+.arrow.is-right {
+  transform: translate(60%);
+}
+.arrow.is-right:hover {
+  transform: scale(0.97) translate(60%);
+}
+
+/* -------- NAV LINKS HOVER -------- */
+.nav_links {
+  transition: opacity 0.3s ease, padding-left 0.3s ease;
+}
+.nav_links:hover {
+  opacity: 0.8;
+}
+
+.nav_dropdown-link {
+  transition: opacity 0.3s ease, padding-left 0.3s ease;
+}
+.nav_dropdown-link:hover {
+  opacity: 1;
+  padding-left: 1rem;
+}
+
+/* -------- FOOTER LINKS HOVER -------- */
+.footer_link {
+  transition: opacity 0.3s ease, padding-left 0.3s ease;
+}
+.footer_link:hover {
+  opacity: 1;
+  padding-left: 2rem;
+}
+
+/* -------- FAQ HOVER -------- */
+.faq_item {
+  transition: padding 0.3s ease;
+}
+.faq_item .question {
+  transition: padding-left 0.3s ease;
+}
+.faq_item:hover .question {
+  padding-left: 0.5rem;
+}
+
+/* FAQ icon (+/- toggle) */
+.line-vertical {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.faq_item.is-open .line-vertical {
+  transform: rotate(90deg) scaleY(0);
+}
+.faq_item.is-open .answer {
+  height: auto !important;
+}
+
+/* -------- LOGO HOVER -------- */
+.navbar_logo-link {
+  transition: opacity 0.3s ease;
+}
+.navbar_logo-link:hover {
+  opacity: 0.7;
+}
+
+.footer_logo {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.footer_logo:hover {
+  opacity: 0.7;
+  transform: scale(1.05);
+}
+
+/* -------- HERO TEXT GLOW ON HOVER -------- */
+.hero_title img {
+  transition: filter 0.5s ease;
+}
+.hero_container:hover .hero_title img {
+  filter: drop-shadow(0 0 30px rgba(255,255,255,0.3));
+}
+
+/* -------- TAG / BADGE HOVER -------- */
+.tag {
+  transition: transform 0.3s ease;
+}
+.tag:hover {
+  transform: translateX(4px);
+}
+
+/* -------- ENABLE TRANSITIONS GLOBALLY ON IMAGES -------- */
+.expertise_visual .img-parallax {
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.expertise_visual:hover .img-parallax {
+  transform: scale(1.05);
+}
+
+/* -------- MENU BUTTON HOVER -------- */
+.nav-button_component {
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.nav-button_component:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+} /* end @media (hover: hover) and (pointer: fine) */
+
+/* =========================================================
+   MOBILE — About Cards Carousel
+   On mobile (≤ 767px), we replace the sticky-scroll animation
+   with a simple horizontal carousel that the user scrolls
+   left/right by swiping.
+   ========================================================= */
+@media screen and (max-width: 767px) {
+  .card_wrap {
+    height: auto !important;
+    position: relative;
+  }
+
+  .cards_container {
+    position: static !important;
+    top: auto !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    justify-content: flex-start !important;  /* override Vistal's center → starts on card 1 */
+    align-items: stretch !important;
+    gap: 0;
+    /* Generous vertical padding so the box-shadow has room to render. */
+    padding: 2rem 0 3rem !important;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cards_container::-webkit-scrollbar { display: none; }
+
+  /* Each card slot fills the full container width.
+     Minimal internal padding so the actual card spans almost edge-to-edge,
+     reducing the perceived gap between cards while still keeping them
+     visually distinct. */
+  .card_left,
+  .card_center,
+  .card_right {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 0.5rem !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  /* Replace the heavy desktop shadow with a softer mobile-friendly one. */
+  .about_card {
+    width: 100%;
+    margin: 0 auto;
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.10),
+      0 12px 24px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  /* Reset the absolute / rotated layout used on desktop */
+  .card_left,
+  .card_center,
+  .card_right {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    rotate: 0deg !important;
+    z-index: auto !important;
+  }
+
+  /* ---- Carousel arrow controls ---- */
+  .carousel_controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem 1.5rem;
+  }
+  .carousel_arrow {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background-color: #131313;
+    color: #efd556;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .carousel_arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .carousel_arrow:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+  .carousel_arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* On desktop hide the carousel arrows entirely */
+@media screen and (min-width: 768px) {
+  .carousel_controls {
+    display: none !important;
+  }
+}
+
